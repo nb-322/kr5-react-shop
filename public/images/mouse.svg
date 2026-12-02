@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Компьютерная мышь">
+    <rect width="480" height="300" fill="#f3f0ff"/>
+    <rect x="190" y="70" width="100" height="160" rx="50" fill="#6f42c1"/>
+    <rect x="234" y="92" width="12" height="40" rx="6" fill="#f3f0ff"/>
+</svg>
