@@ -18,9 +18,12 @@ export function validateOrder(values, products, count) {
     errors.email = "Введите корректный e-mail.";
   if (
     !/^[+\d\s()\-]+$/.test(values.phone.trim()) ||
-    !/^[78]\d{10}$/.test(values.phone.replace(/\D/g, ""))
+    !(
+      /^[78]\d{10}$/.test(values.phone.replace(/\D/g, "")) ||
+      /^\d{10}$/.test(values.phone.replace(/\D/g, ""))
+    )
   )
-    errors.phone = "Введите 11 цифр, начиная с +7 или 8.";
+    errors.phone = "Введите 10 цифр номера без +7 или 11 цифр с 7/8.";
   const product = products.find((p) => String(p.id) === values.product);
   if (values.product === "cart" ? count === 0 : !product?.isAvailable)
     errors.product = "Выберите доступную услугу или непустую корзину.";

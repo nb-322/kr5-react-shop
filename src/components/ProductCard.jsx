@@ -1,45 +1,45 @@
 import { Link } from "react-router-dom";
 import { useShop } from "../context/ShopContext";
 import { categoryNames, money } from "../utils/productUtils";
-export default function ProductCard({ product }) {
+export default function ProductCard({ product: p }) {
   const { add } = useShop();
   return (
-    <article className="product-card">
-      <Link
-        to={`/catalog/${product.id}`}
-        className="product-card__image"
-        aria-label={product.title}
-      >
-        {product.badge && <span className="badge">{product.badge}</span>}
+    <div className="col-12 col-md-6 col-lg-4">
+      <article className="card h-100 shadow-sm service-card position-relative">
         <img
-          src={`${import.meta.env.BASE_URL}${product.image}`}
-          alt=""
-          loading="lazy"
+          className="card-img-top"
+          src={`${import.meta.env.BASE_URL}${p.image}`}
+          alt={p.title}
+          width="480"
+          height="310"
         />
-      </Link>
-      <div className="product-card__body">
-        <small>{categoryNames[product.category] || product.category}</small>
-        <h2>
-          <Link to={`/catalog/${product.id}`}>{product.title}</Link>
-        </h2>
-        <p>{product.description}</p>
-        <span className={product.isAvailable ? "available" : "muted"}>
-          {product.isAvailable ? "Доступна для записи" : "Временно недоступна"}
-        </span>
-        <div className="product-card__bottom">
-          <strong>от {money(product.price)}</strong>
-          <button
-            disabled={!product.isAvailable}
-            onClick={() => add(product.id)}
-            aria-label={`В корзину: ${product.title}`}
-          >
-            В корзину
-          </button>
+        <div className="card-body d-flex flex-column">
+          <h3 className="card-title h5">
+            <Link
+              className="text-decoration-none text-dark"
+              to={`/catalog/${p.id}`}
+            >
+              {p.title}
+            </Link>
+          </h3>
+          <p className="card-text text-muted">{p.description}</p>
+          <p className="small text-muted">{categoryNames[p.category]}</p>
+          <p className="fw-bold fs-5 mt-auto mb-3">от {money(p.price)}</p>
+          <div className="d-flex flex-wrap gap-2">
+            <Link className="btn btn-outline-primary" to={`/catalog/${p.id}`}>
+              Подробнее
+            </Link>
+            <button
+              className="btn btn-primary"
+              disabled={!p.isAvailable}
+              onClick={() => add(p.id)}
+              aria-label={`В корзину: ${p.title}`}
+            >
+              В корзину
+            </button>
+          </div>
         </div>
-        <Link className="details" to={`/catalog/${product.id}`}>
-          Подробнее
-        </Link>
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }

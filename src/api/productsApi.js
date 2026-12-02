@@ -25,7 +25,7 @@ export async function getProducts({ signal } = {}) {
         !/^[a-z-]+$/.test(p.slug) ||
         typeof p.image !== "string" ||
         !/^images\/[a-z-]+\.svg$/.test(p.image) ||
-        !["duration", "terms", "warranty"].every(
+        !["duration", "terms", "warranty", "heading"].every(
           (key) => typeof p[key] === "string",
         ) ||
         !Array.isArray(p.includes) ||
