@@ -6,6 +6,8 @@
 
 Репозиторий: https://github.com/nb-322/kr5-react-shop.
 
+React-версия на GitHub Pages: https://nb-322.github.io/kr5-react-shop/.
+
 ## Что перенесено
 
 Это перенос существующего **MR CYBORG** из `kr2-bootstrap-service` на React с сохранением его страниц, разметки, текстов, Bootstrap-классов и оформления. Исходный проект: https://github.com/nb-322/kr2-bootstrap-service. Исходная опубликованная версия: https://nb-322.github.io/kr2-bootstrap-service/ (это ссылка на исходный HTML-сервис, не на React-сборку).
@@ -89,7 +91,11 @@ src/App.css                  только дополнения каталога/
 - `/cart` — корзина; ссылка находится в дополнении каталога.
 - неизвестный путь — страница 404.
 
-Внутренние ссылки используют React Router и не перезагружают документ. Для публикации BrowserRouter хостинг должен возвращать index.html для вложенных путей. Vite dev/preview это поддерживают. В подпапке задаётся Vite base, например `npm run build -- --base=/kr5-react-shop/`; JSON, иллюстрации и роутер учитывают BASE_URL. Публичная React-версия сайта отдельно пока не развёрнута.
+Внутренние ссылки используют React Router и не перезагружают документ. GitHub Pages публикуется автоматически при push в main через `.github/workflows/pages.yml`: `npm ci`, тесты, `npm run build:pages`, загрузка dist и деплой.
+
+`build:pages` задаёт Vite base `/kr5-react-shop/`. Скрипт `scripts/prepare-pages.mjs` создаёт точки входа для известных страниц и 404 fallback для остальных маршрутов. `src/utils/pagesRouting.js` восстанавливает адрес до запуска React и убирает лишний завершающий слеш вложенной страницы. Прямые ссылки, параметры заявки и обновление страницы работают на Pages; JSON и изображения загружаются из подпапки проекта.
+
+Для другого хостинга используйте `npm run build` и настройте SPA fallback. Локальный запуск `npm run dev` сохраняет корневой адрес без подпапки.
 
 ## Данные и API
 
