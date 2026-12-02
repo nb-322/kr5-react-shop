@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="USB-хаб">
-    <rect width="480" height="300" fill="#f1f3f5"/>
-    <rect x="100" y="120" width="280" height="70" rx="16" fill="#495057"/>
-    <rect x="126" y="142" width="44" height="26" rx="5" fill="#f1f3f5"/>
-    <rect x="188" y="142" width="44" height="26" rx="5" fill="#f1f3f5"/>
-    <rect x="250" y="142" width="44" height="26" rx="5" fill="#f1f3f5"/>
-    <rect x="312" y="142" width="44" height="26" rx="5" fill="#f1f3f5"/>
-</svg>

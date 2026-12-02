@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Накладные наушники">
-    <rect width="480" height="300" fill="#e7f1ff"/>
-    <path d="M150 190v-25a90 90 0 0 1 180 0v25" fill="none" stroke="#0d6efd" stroke-width="14" stroke-linecap="round"/>
-    <rect x="122" y="178" width="56" height="86" rx="22" fill="#0d6efd"/>
-    <rect x="302" y="178" width="56" height="86" rx="22" fill="#0d6efd"/>
-</svg>
